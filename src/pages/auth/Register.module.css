@@ -1,0 +1,322 @@
+.page {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: #0b0f1a;
+  padding: 24px;
+  position: relative;
+  overflow: hidden;
+}
+
+.bgGrid {
+  position: absolute;
+  inset: 0;
+  background-image:
+    linear-gradient(rgba(59, 130, 246, 0.03) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(59, 130, 246, 0.03) 1px, transparent 1px);
+  background-size: 40px 40px;
+  pointer-events: none;
+}
+
+.card {
+  position: relative;
+  z-index: 1;
+  width: 100%;
+  max-width: 420px;
+  background: #0d1220;
+  border: 0.5px solid #1e2a3a;
+  border-radius: 16px;
+  padding: 44px 40px;
+  box-shadow: 0 0 0 1px rgba(59,130,246,0.05), 0 24px 48px rgba(0,0,0,0.4);
+}
+
+.card::before {
+  content: '';
+  position: absolute;
+  top: 0; left: 0; right: 0;
+  height: 2px;
+  background: linear-gradient(90deg, #3b82f6, #06b6d4);
+  border-radius: 16px 16px 0 0;
+}
+
+/* Brand */
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 36px;
+}
+
+.brandIcon {
+  width: 40px; height: 40px;
+  background: #111f38;
+  border: 0.5px solid #1e3a5f;
+  border-radius: 10px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.brandName {
+  font-size: 15px;
+  font-weight: 600;
+  color: #f1f5f9;
+  letter-spacing: 0.2px;
+}
+
+.brandSub {
+  font-size: 11px;
+  color: #2a3a50;
+  font-family: 'DM Mono', monospace;
+  letter-spacing: 0.8px;
+  text-transform: uppercase;
+  margin-top: 2px;
+}
+
+/* Headings */
+.heading {
+  font-size: 24px;
+  font-weight: 600;
+  color: #f1f5f9;
+  margin-bottom: 6px;
+}
+
+.subheading {
+  font-size: 14px;
+  color: #4a6080;
+  margin-bottom: 28px;
+}
+
+/* Error bar */
+.errorBar {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  background: #1a0e0e;
+  border: 0.5px solid #7f1d1d;
+  border-radius: 8px;
+  padding: 10px 14px;
+  margin-bottom: 20px;
+  animation: fadeIn 0.2s ease;
+}
+
+.errorBar span {
+  font-size: 13px;
+  color: #f87171;
+}
+
+/* Fields */
+.field { margin-bottom: 20px; }
+
+.label {
+  display: block;
+  font-size: 11px;
+  font-weight: 500;
+  color: #4a6080;
+  text-transform: uppercase;
+  letter-spacing: 0.8px;
+  font-family: 'DM Mono', monospace;
+  margin-bottom: 8px;
+}
+
+.input {
+  width: 100%;
+  background: #111827;
+  border: 0.5px solid #1e2a3a;
+  border-radius: 8px;
+  padding: 11px 14px;
+  font-size: 14px;
+  color: #e2e8f0;
+  font-family: 'DM Sans', sans-serif;
+  transition: border-color 0.2s, background 0.2s, box-shadow 0.2s;
+  outline: none;
+  box-sizing: border-box;
+}
+
+.input:focus {
+  border-color: #3b82f6;
+  background: #0f1a2e;
+  box-shadow: 0 0 0 3px rgba(59,130,246,0.1);
+}
+
+.input::placeholder { color: #2a3a50; }
+.input:disabled { opacity: 0.6; cursor: not-allowed; }
+
+.inputError {
+  border-color: #7f1d1d !important;
+}
+
+.inputWrap { position: relative; }
+.inputWithIcon { padding-right: 40px; }
+
+.eyeBtn {
+  position: absolute;
+  right: 12px; top: 50%;
+  transform: translateY(-50%);
+  background: none; border: none;
+  cursor: pointer;
+  color: #4a6080;
+  display: flex; align-items: center;
+  padding: 2px;
+  transition: color 0.15s;
+}
+.eyeBtn:hover { color: #94a3b8; }
+
+/* Select */
+.selectWrap {
+  position: relative;
+}
+
+.select {
+  width: 100%;
+  background: #111827;
+  border: 0.5px solid #1e2a3a;
+  border-radius: 8px;
+  padding: 11px 36px 11px 14px;
+  font-size: 14px;
+  color: #e2e8f0;
+  font-family: 'DM Sans', sans-serif;
+  appearance: none;
+  outline: none;
+  cursor: pointer;
+  transition: border-color 0.2s, background 0.2s, box-shadow 0.2s;
+}
+
+.select:focus {
+  border-color: #3b82f6;
+  background: #0f1a2e;
+  box-shadow: 0 0 0 3px rgba(59,130,246,0.1);
+}
+
+.select:disabled { opacity: 0.6; cursor: not-allowed; }
+
+.select option {
+  background: #111827;
+  color: #e2e8f0;
+}
+
+.selectChevron {
+  position: absolute;
+  right: 12px; top: 50%;
+  transform: translateY(-50%);
+  color: #4a6080;
+  pointer-events: none;
+}
+
+/* Password checks */
+.pwChecks {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-top: 8px;
+}
+
+.pwCheck {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  font-size: 11px;
+  color: #2a3a50;
+  background: #111827;
+  border: 0.5px solid #1e2a3a;
+  border-radius: 20px;
+  padding: 3px 10px;
+  font-family: 'DM Mono', monospace;
+  transition: all 0.2s;
+}
+
+.pwCheckPass {
+  color: #34d399;
+  background: #0a1f15;
+  border-color: #0d3a22;
+}
+
+/* Match error */
+.matchError {
+  font-size: 12px;
+  color: #f87171;
+  margin-top: 6px;
+}
+
+/* Submit */
+.submitBtn {
+  width: 100%;
+  background: #1d4ed8;
+  border: none;
+  border-radius: 8px;
+  padding: 12px;
+  font-size: 14px;
+  font-weight: 500;
+  color: #fff;
+  cursor: pointer;
+  font-family: 'DM Sans', sans-serif;
+  transition: background 0.2s, transform 0.1s, opacity 0.2s;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  margin-top: 4px;
+}
+
+.submitBtn:hover:not(:disabled) { background: #2563eb; }
+.submitBtn:active:not(:disabled) { transform: scale(0.99); }
+.submitBtn:disabled { opacity: 0.7; cursor: not-allowed; }
+
+.spinner { animation: spin 0.8s linear infinite; }
+
+/* Footer */
+.footerNote {
+  font-size: 13px;
+  color: #2a3a50;
+  text-align: center;
+  margin-top: 24px;
+}
+
+.loginLink {
+  color: #3b82f6;
+  text-decoration: none;
+  transition: color 0.15s;
+}
+
+.loginLink:hover { color: #60a5fa; }
+
+/* Success state */
+.successWrap {
+  text-align: center;
+  padding: 20px 0;
+}
+
+.successIcon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 60px; height: 60px;
+  background: #0a1f15;
+  border: 0.5px solid #0d3a22;
+  border-radius: 50%;
+  margin-bottom: 20px;
+}
+
+.successTitle {
+  font-size: 20px;
+  font-weight: 600;
+  color: #f1f5f9;
+  margin-bottom: 8px;
+}
+
+.successSub {
+  font-size: 14px;
+  color: #4a6080;
+}
+
+@keyframes spin { to { transform: rotate(360deg); } }
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(-4px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+@media (max-width: 480px) {
+  .card { padding: 32px 24px; }
+}
